@@ -10,17 +10,15 @@ int main() {
     for (int i = 0; i < library.size(); i++) {
         cout << library.getItem(i) << endl;
     }
-    // Borrow Book
+// Borrow Book
     cout << "\n===== BORROW TEST =====" << endl;
-    cout << "Borrow Book: "
-         << library.borrowItem(1) << endl;
-    // Borrow same book again
+    cout << "Borrow Book: "<< library.borrowItem(1) << endl;
+// Borrow same book again
     cout << "Borrow Book Again: "<< library.borrowItem(1) << endl;
-    // Return DVD without borrowing
+// Return DVD without borrowing
     cout << "Return DVD: "<< library.returnItem(2) << endl;
-    // Find invalid ID
+// Find invalid ID
     cout << "\n===== FIND ITEM TEST =====" << endl;
-
     if (library.findById(99) == nullptr) {
         cout << "Item not found" << endl;
     }
@@ -35,5 +33,16 @@ int main() {
     for (int i = 0; i < library.size(); i++) {
         cout << library.getItem(i) << endl;
     }
+// Library Capacity Test
+    cout << "\n===== LIBRARY CAPACITY TEST =====" << endl;
+    for (int i = 0; i < 18; i++) {
+        library.addBook("Test Book", "Test Author");
+    }
+int result = library.addBook("Extra Book", "Extra Author");
+
+    if (result == -1) {
+        cout << "Library is full" << endl;
+    }
+
     return 0;
 }
