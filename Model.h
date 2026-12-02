@@ -1,39 +1,47 @@
-
 #ifndef MODEL_H
 #define MODEL_H
-
 #include <iostream>
 #include <string>
 using namespace std;
-
 // Abstract Base Class
 class Item {
 protected:
     int id;
     string title;
     bool borrowed;
-
 public:
     Item(int i, string t) {
         id = i;
         title = t;
         borrowed = false;
     }
+virtual ~Item() {}
+    int getId() const {
+        return id;
+    }
 
-    virtual ~Item() {}
+    string getTitle() const {
+        return title;
+    }
 
-    int getId() const { return id; }
-    string getTitle() const { return title; }
-    bool isBorrowed() const { return borrowed; }
+    bool isBorrowed() const {
+        return borrowed;
+    }
 
     bool borrow() {
-        if (borrowed == true) return false;
+        if (borrowed == true) {
+            return false;
+        }
+
         borrowed = true;
         return true;
     }
 
     bool giveBack() {
-        if (borrowed == false) return false;
+        if (borrowed == false) {
+            return false;
+        }
+
         borrowed = false;
         return true;
     }
@@ -42,21 +50,25 @@ public:
     virtual int loanDays() const = 0;
     virtual string details() const = 0;
 
+    // Operator Overloading
     friend ostream& operator<<(ostream& out, const Item& item) {
         out << "[" << item.id << "] "
             << item.type() << ": "
             << item.title << " "
             << item.details() << " - ";
 
-        if (item.borrowed == true)
+        if (item.borrowed == true) {
             out << "Borrowed";
-        else
+        }
+        else {
             out << "Available";
+        }
 
         return out;
     }
 };
 
+// Book Class
 class Book : public Item {
 private:
     string author;
@@ -79,6 +91,7 @@ public:
     }
 };
 
+// DVD Class
 class DVD : public Item {
 private:
     int minutes;
@@ -92,7 +105,6 @@ public:
         return "DVD";
     }
 
-    // Updated loan period: 5 days
     int loanDays() const override {
         return 5;
     }
@@ -102,6 +114,7 @@ public:
     }
 };
 
+// Library Class
 class Library {
 private:
     Item* items[20];
@@ -113,19 +126,24 @@ public:
         count = 0;
         nextId = 1;
 
-        for (int i = 0; i < 20; i++)
+        for (int i = 0; i < 20; i++) {
             items[i] = nullptr;
+        }
     }
-
+    // Destructor
     ~Library() {
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < count; i++) {
             delete items[i];
+        }
     }
 
     int addBook(string title, string author) {
-        if (count >= 20) return -1;
+        if (count >= 20) {
+            return -1;
+        }
 
         items[count] = new Book(nextId, title, author);
+
         count++;
         nextId++;
 
@@ -133,9 +151,12 @@ public:
     }
 
     int addDVD(string title, int minutes) {
-        if (count >= 20) return -1;
+        if (count >= 20) {
+            return -1;
+        }
 
         items[count] = new DVD(nextId, title, minutes);
+
         count++;
         nextId++;
 
@@ -144,8 +165,9 @@ public:
 
     Item* findById(int id) {
         for (int i = 0; i < count; i++) {
-            if (items[i]->getId() == id)
+            if (items[i]->getId() == id) {
                 return items[i];
+            }
         }
 
         return nullptr;
@@ -154,7 +176,9 @@ public:
     bool borrowItem(int id) {
         Item* item = findById(id);
 
-        if (item == nullptr) return false;
+        if (item == nullptr) {
+            return false;
+        }
 
         return item->borrow();
     }
@@ -162,7 +186,9 @@ public:
     bool returnItem(int id) {
         Item* item = findById(id);
 
-        if (item == nullptr) return false;
+        if (item == nullptr) {
+            return false;
+        }
 
         return item->giveBack();
     }
